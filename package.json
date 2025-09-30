@@ -1,0 +1,26 @@
+{
+  "name": "orangehrm-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:login": "npx playwright test tests/login.spec.js --headed",
+    "test:pim": "npx playwright test tests/pim.spec.js --headed",
+    "report": "npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.55.1",
+    "@types/node": "^24.5.2",
+    "dotenv": "^17.2.2"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^8.4.1",
+    "xlsx": "^0.18.5"
+  }
+}
