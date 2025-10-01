@@ -13,7 +13,7 @@ class ExcelReader {
     try {
       console.log(`Reading Excel file: ${filePath}`);
       const workbook = XLSX.readFile(filePath);
-      const sheet = workbook.Sheets['employee-data'];
+      const sheet = workbook.Sheets['Sheet1'];
       const testData = XLSX.utils.sheet_to_json(sheet);
 
       console.log(`Successfully read ${testData.length} rows`);
@@ -50,7 +50,7 @@ class ExcelReader {
   try {
     console.log(`Updating Excel file for test case: ${testCaseName}`);
     const workbook = XLSX.readFile(filePath);
-    const sheet = workbook.Sheets['employee-data'];
+    const sheet = workbook.Sheets['Sheet1'];
 
     const testData = XLSX.utils.sheet_to_json(sheet);
 
@@ -68,7 +68,7 @@ class ExcelReader {
     }
 
     const newSheet = XLSX.utils.json_to_sheet(testData);
-    workbook.Sheets['employee-data'] = newSheet;
+    workbook.Sheets['Sheet1'] = newSheet;
     XLSX.writeFile(workbook, filePath);
 
     console.log(`Successfully updated Excel file: ${filePath}`);
@@ -126,7 +126,7 @@ class ExcelReader {
         jobTitle: 'Automaton Tester',
         joinedDate: '2025-29-09',
         jobCategory: 'Technicians',
-        employmentStatus: 'Full-Time Permanent',
+        employmentStatus: 'Part-Time Contract',
         subUnit: 'Quality Assurance',
         location: 'Canadian Regional HQ'
       };
@@ -145,7 +145,7 @@ class ExcelReader {
         jobTitle: 'Automaton Tester',
         joinedDate: '2025-29-09',
         jobCategory: 'Technicians',
-        employmentStatus: 'Full-Time Permanent',
+        employmentStatus: 'Part-Time Contract',
         subUnit: 'Quality Assurance',
         location: 'Canadian Regional HQ'
       };

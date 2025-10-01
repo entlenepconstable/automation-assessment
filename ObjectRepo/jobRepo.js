@@ -1,5 +1,7 @@
 const jobRepo = {
-  jobTab: 'a:has-text("Job")',
+  
+  
+   jobTab: 'a.orangehrm-tabs-item:has-text("Job")',
 
   // Date input
   joinedDate: 'input[placeholder="yyyy-dd-mm"]',
@@ -9,7 +11,8 @@ const jobRepo = {
   jobCategory: '.oxd-grid-item:has-text("Job Category") .oxd-select-text',
   subUnit: '.oxd-grid-item:has-text("Sub Unit") .oxd-select-text',
   location: '.oxd-grid-item:has-text("Location") .oxd-select-text',
-  employmentStatus: '.oxd-grid-item:has-text("Employment Status") .oxd-select-text',
+  employmentStatus: '.oxd-grid-item:has(label:has-text("Employment Status")) .oxd-select-text',
+ //employmentStatus: '.oxd-grid-item:has-text("Employment Status") .oxd-select-text',
 
   // Date input
   joinedDate: 'input[placeholder="yyyy-dd-mm"]',

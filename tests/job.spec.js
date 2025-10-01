@@ -9,9 +9,10 @@ test.describe('Job details Basic Tests', () => {
   let pimPage;
   let jobPage;
 
-   test.beforeEach(async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
   loginPage = new LoginPage(page);
   pimPage = new PimPage(page);
+  jobPage = new JobPage(page);
 
   console.log('Logging in with environment credentials...');
   console.log('ORANGE_USERNAME from env:', process.env.ORANGE_USERNAME);

@@ -49,17 +49,32 @@ class JobPage {
     console.log('Job tab opened successfully');
   }
 
+  // // dropdown selection
+  // async selectFromDropdown(dropdownLocator, optionText) {
+  //   await dropdownLocator.waitFor({ state: 'visible', timeout: 10000 });
+  //   await dropdownLocator.click();
+
+  //   const option = this.page.locator(`div[role="option"]:has-text("${optionText}")`).first();
+  //   await option.waitFor({ state: 'visible', timeout: 10000 });
+  //   await option.click();
+
+  //   console.log(`Selected from dropdown: ${optionText}`);
+  // }
   // dropdown selection
-  async selectFromDropdown(dropdownLocator, optionText) {
-    await dropdownLocator.waitFor({ state: 'visible', timeout: 10000 });
-    await dropdownLocator.click();
+async selectFromDropdown(dropdownLocator, optionText) {
+  await dropdownLocator.waitFor({ state: 'visible', timeout: 10000 });
+  await dropdownLocator.click();
 
-    const option = this.page.locator(`div[role="option"]:has-text("${optionText}")`).first();
-    await option.waitFor({ state: 'visible', timeout: 10000 });
-    await option.click();
+  // Give the dropdown menu a short moment to render
+  await this.page.waitForTimeout(300);
 
-    console.log(`Selected from dropdown: ${optionText}`);
-  }
+  const option = this.page.locator(`div[role="option"]:has-text("${optionText}")`).first();
+  await option.waitFor({ state: 'visible', timeout: 10000 });
+  await option.click();
+
+  console.log(`Selected from dropdown: ${optionText}`);
+}
+
 
 
   async fillJobDetails(employeeData) {
@@ -83,9 +98,9 @@ class JobPage {
 
 
     // Job Category
-    if (jobData.jobCategory) {
-      await this.selectFromDropdown(this.jobCategory, jobData.jobCategory);
-    }
+    // if (jobData.jobCategory) {
+    //   await this.selectFromDropdown(this.jobCategory, jobData.jobCategory);
+    // }
 
     // Sub Unit
     if (jobData.subUnit) {

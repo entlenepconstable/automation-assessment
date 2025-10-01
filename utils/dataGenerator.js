@@ -94,7 +94,7 @@ class DataGenerator {
       jobTitle: employeeData.jobTitle || 'Automaton Tester',
       joinedDate: this.generateJoinedDate(employeeData.joinedDate),
       jobCategory: employeeData.jobCategory || 'Technicians',
-      employmentStatus: employeeData.employmentStatus || 'Full-Time Permanent',
+      employmentStatus: employeeData.employmentStatus || 'Part-Time Contract',
       subUnit: employeeData.subUnit || 'Quality Assurance',
       location: employeeData.location || 'Canadian Regional HQ'
     };
